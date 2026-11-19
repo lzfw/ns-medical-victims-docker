@@ -1,5 +1,22 @@
 FROM php:8.4-apache-bookworm
 
+# TEMPORARY (added 2026-10-21) - remove once no base image older than the fixed releases can show up.
+# Verifies the fix:
+# https://www.php.net/archive/2026.php#2026-11-18-1
+# Per-branch minimums, because e.g. 8.3.36 > 8.2.36 but is still vulnerable.
+# 8.6+ only passes as a final release; pre-releases (8.6.0RCx) are rejected.
+RUN php -r ' \
+    $fixed = ["8.2" => "8.2.36", "8.3" => "8.3.37", "8.4" => "8.4.28", "8.5" => "8.5.13"]; \
+    $branch = PHP_MAJOR_VERSION . "." . PHP_MINOR_VERSION; \
+    if (isset($fixed[$branch])) { $min = $fixed[$branch]; } \
+    elseif (PHP_VERSION_ID >= 80600) { $min = $branch . ".0"; } \
+    else { $min = null; } \
+    if ($min === null || version_compare(PHP_VERSION, $min, "<")) { \
+        fwrite(STDERR, "ERROR: PHP " . PHP_VERSION . " is vulnerable, need " . ($min ?? "a supported branch") . " or newer. See https://www.php.net/archive/2026.php#2026-11-18-1\n"); \
+        exit(1); \
+    } \
+    echo "PHP " . PHP_VERSION . ": fix present\n";'
+
 # install the PHP extensions we need
 RUN set -ex; \
 	\
