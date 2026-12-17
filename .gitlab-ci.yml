@@ -50,7 +50,7 @@ deploy-staging:
      - ln -fn /opt/config/ns-medical-victims-config-staging.php ./zefiro/custom/config.php
      - docker info
      - docker images
-     - docker compose -p ns-medical-victims-staging up -d zefiro db-staging phpmyadmin
+     - docker compose -p ns-medical-victims-staging up -d zefiro db-staging
      # TODO: Add success check
   environment:
     name: staging
@@ -98,7 +98,7 @@ run:
      - ln -fn /opt/config/ns-medical-victims-config.php ./zefiro/custom/config.php
      - docker info
      - docker images
-     - docker compose -p ns-medical-victims-docker up -d zefiro db phpmyadmin
+     - docker compose -p ns-medical-victims-docker up -d zefiro db
      # TODO: Add success check
   environment:
     name: production
@@ -124,7 +124,7 @@ upgrade:
      - docker images
      - docker compose -p ns-medical-victims-docker pull db phpmyadmin
      - docker compose -p ns-medical-victims-docker build --pull --no-cache zefiro
-     - docker compose -p ns-medical-victims-docker up -d zefiro db phpmyadmin
+     - docker compose -p ns-medical-victims-docker up -d zefiro db
      # TODO: Add success check
   environment:
     name: production
