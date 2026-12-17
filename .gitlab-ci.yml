@@ -50,6 +50,7 @@ deploy-staging:
      - ln -fn /opt/config/ns-medical-victims-config-staging.php ./zefiro/custom/config.php
      - docker info
      - docker images
+     - docker compose -p ns-medical-victims-staging build --pull --no-cache zefiro
      - docker compose -p ns-medical-victims-staging up -d zefiro db-staging
      # TODO: Add success check
   environment:
